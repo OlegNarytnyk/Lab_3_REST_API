@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from api.books import router as books_router
 from database.db import create_tables
 
-app = FastAPI(title="Library API Lab 2")
+app = FastAPI(title="Library API Lab 3")
 
 app.include_router(books_router, prefix="/books", tags=["Books"])
 
@@ -14,4 +14,4 @@ async def on_startup():
 
 @app.get("/")
 async def root():
-    return {"message": "Library API Lab 2 is running"}
+    return {"message": "Library API Lab 3 is running"}

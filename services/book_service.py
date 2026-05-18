@@ -15,9 +15,9 @@ async def get_all_books_service(
     author=None,
     sort_by=None,
     limit: int = 10,
-    offset: int = 0,
+    cursor: UUID | None = None,
 ):
-    return await get_books(db, status, author, sort_by, limit, offset)
+    return await get_books(db, status, author, sort_by, limit, cursor)
 
 
 async def get_book_service(db: AsyncSession, book_id: UUID):

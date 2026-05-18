@@ -20,7 +20,7 @@ async def read_books(
     author: Optional[str] = None,
     sort_by: Optional[Literal["title", "year"]] = None,
     limit: int = Query(default=10, ge=1, le=100),
-    offset: int = Query(default=0, ge=0),
+    cursor: Optional[UUID] = None,
     db: AsyncSession = Depends(get_db),
 ):
     return await get_all_books_service(
@@ -29,7 +29,7 @@ async def read_books(
         author=author,
         sort_by=sort_by,
         limit=limit,
-        offset=offset,
+        cursor=cursor,
     )
 
 

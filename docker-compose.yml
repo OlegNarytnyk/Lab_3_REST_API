@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:16
-    container_name: library_postgres
+    container_name: library_postgres_lab3
     environment:
       POSTGRES_DB: library_db
       POSTGRES_USER: postgres
@@ -9,11 +9,11 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - library_postgres_data:/var/lib/postgresql/data
+      - library_postgres_lab3_data:/var/lib/postgresql/data
 
   api:
     build: .
-    container_name: library_api
+    container_name: library_api_lab3
     depends_on:
       - db
     env_file:
@@ -24,4 +24,4 @@ services:
       - .:/app
 
 volumes:
-  library_postgres_data:
+  library_postgres_lab3_data:

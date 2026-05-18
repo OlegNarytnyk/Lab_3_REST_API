@@ -57,7 +57,7 @@ async def test_create_book():
 
 
 @pytest.mark.asyncio
-async def test_get_all_books_with_pagination():
+async def test_get_all_books_with_cursor_pagination():
     transport = ASGITransport(app=app)
 
     async with AsyncClient(transport=transport, base_url="http://test") as client:
@@ -70,7 +70,12 @@ async def test_get_all_books_with_pagination():
                 "year": 2020 + i
             })
 
-        response = await client.get("/books/?limit=2&offset=1")
+        
+        first_page = await client.get("/books/?limit=2")
+        first_page_data = first_page.json()
+        cursor = first_page_data[-1]["id"]
+
+        response = await client.get(f"/books/?limit=2&cursor={cursor}")
 
     assert response.status_code == 200
     assert len(response.json()) == 2

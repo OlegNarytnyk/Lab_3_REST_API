@@ -10,7 +10,7 @@ async def get_books(
     author=None,
     sort_by=None,
     limit: int = 10,
-    offset: int = 0,
+    cursor: UUID | None = None,
 ):
     query = select(BookModel)
 
@@ -20,13 +20,17 @@ async def get_books(
     if author:
         query = query.where(BookModel.author.ilike(author))
 
+    if cursor:
+        query = query.where(BookModel.id > cursor)
+
     if sort_by == "title":
-        query = query.order_by(BookModel.title.asc())
+        query = query.order_by(BookModel.title.asc(), BookModel.id.asc())
+    elif sort_by == "year":
+        query = query.order_by(BookModel.year.asc(), BookModel.id.asc())
+    else:
+        query = query.order_by(BookModel.id.asc())
 
-    if sort_by == "year":
-        query = query.order_by(BookModel.year.asc())
-
-    query = query.limit(limit).offset(offset)
+    query = query.limit(limit)
 
     result = await db.execute(query)
     return result.scalars().all()
